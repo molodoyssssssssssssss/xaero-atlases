@@ -11,6 +11,7 @@
   "overwrites": {
     "requireAnnotations": true
   },
+  "plugin": "org.molodoyss.xaeroatlases.mixin.XaeroAtlasesMixinPlugin",
   "mixins": [
     "AddWaypointFunctionMixin",
     "ClientPacketListenerMixin",
