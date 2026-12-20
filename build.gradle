@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT'
     id 'maven-publish'
 }
 
@@ -83,6 +83,7 @@ processResources {
     inputs.property "yacl", project.yacl
     inputs.property "worldmap", project.worldmap
     inputs.property "minimap", project.minimap
+    inputs.property "not_include_mc", project.not_include_max_mc
     filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
@@ -92,7 +93,8 @@ processResources {
                 "mod_menu": project.mod_menu,
                 "yacl": project.yacl,
                 "worldmap": project.worldmap,
-                "minimap": project.minimap
+                "minimap": project.minimap,
+                "not_include_mc": project.not_include_max_mc
     }
 }
 
