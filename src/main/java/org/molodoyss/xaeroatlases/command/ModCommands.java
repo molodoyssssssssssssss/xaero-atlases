@@ -5,6 +5,8 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.resources.Identifier;
 import org.molodoyss.xaeroatlases.Xaeroatlases;
 
@@ -25,22 +27,22 @@ public class ModCommands {
                             Commands.literal("config")
                                     .then(Commands.literal("set")
                                             .then(Commands.literal("enable_coords_with_compass")
-                                                    .then(Commands.argument("value", BoolArgumentType.bool())
+                                                    .then(Commands.argument("value", BooleanArgument.bool())
                                                             .executes(context -> ConfigCommands.configSetEnabledCoordsWithCompassCommand(context, context.getArgument("value", Boolean.class)))
                                                     )
                                             )
                                             .then(Commands.literal("reduced_debug_info")
-                                                    .then(Commands.argument("value", BoolArgumentType.bool())
+                                                    .then(Commands.argument("value", BooleanArgument.bool())
                                                             .executes(context -> ConfigCommands.configSetReducedDebugInfoCommand(context, context.getArgument("value", Boolean.class)))
                                                     )
                                             )
                                             .then(Commands.literal("formatting_default_text")
-                                                    .then(Commands.argument("value", StringArgumentType.greedyString())
+                                                    .then(Commands.argument("value", StringArgument.greedyString())
                                                             .executes(context -> ConfigCommands.configSetFormattingDefaultText(context, context.getArgument("value", String.class)))
                                                     )
                                             )
                                             .then(Commands.literal("formatting_value_text")
-                                                    .then(Commands.argument("value", StringArgumentType.greedyString())
+                                                    .then(Commands.argument("value", StringArgument.greedyString())
                                                             .executes(context -> ConfigCommands.configSetFormattingValueText(context, context.getArgument("value", String.class)))
                                                     )
                                             )
